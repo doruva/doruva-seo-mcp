@@ -7,6 +7,7 @@
 [![PyPI](https://img.shields.io/pypi/v/doruva-seo-mcp.svg)](https://pypi.org/project/doruva-seo-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/doruva-seo-mcp.svg)](https://pypi.org/project/doruva-seo-mcp/)
 [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.doruva%2Fdoruva--seo--mcp-0e7a57.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.doruva/doruva-seo-mcp)
 [![Tests](https://github.com/doruva/doruva-seo-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/doruva/doruva-seo-mcp/actions/workflows/test.yml)
 
 <!-- mcp-name: io.github.doruva/doruva-seo-mcp -->
@@ -166,6 +167,13 @@ Or: `codex mcp add doruva-seo -- uvx doruva-seo-mcp`
 
 Any MCP client that can launch a stdio server works: the command is `uvx` with the argument
 `doruva-seo-mcp`. You can also `pip install doruva-seo-mcp` and run `doruva-seo-mcp`.
+
+### Try it on Glama
+
+[![Doruva SEO MCP on Glama](https://glama.ai/mcp/servers/doruva/doruva-seo-mcp/badges/card.svg)](https://glama.ai/mcp/servers/doruva/doruva-seo-mcp)
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/doruva/doruva-seo-mcp), where you can browse its tools,
+check its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
 
 ## Google Search Console setup
 
