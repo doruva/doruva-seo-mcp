@@ -78,14 +78,14 @@ More things to ask:
 
 ## Use it without installing (hosted)
 
-Doruva runs the server at **`https://mcp.doruva.com/mcp`** (Streamable HTTP, no sign-in). It offers the seven
+Doruva runs the server at **`https://mcp.doruva.com/seo`** (Streamable HTTP, no sign-in). It offers the seven
 public tools (`audit_page`, `crawl_site`, `validate_schema`, `check_robots`, `check_sitemap`,
 `check_redirects`, `pagespeed`); the Search Console tools need your own Google credentials and are available
 in the local server only.
 
 - **Claude (web, desktop, mobile):** Settings > Connectors > Add custom connector, name `Doruva SEO`, URL
-  `https://mcp.doruva.com/mcp`.
-- **Claude Code:** `claude mcp add --transport http doruva-seo https://mcp.doruva.com/mcp`
+  `https://mcp.doruva.com/seo`.
+- **Claude Code:** `claude mcp add --transport http doruva-seo https://mcp.doruva.com/seo`
 - **Other clients:** any client that supports remote MCP servers over Streamable HTTP.
 
 The hosted server applies fair-use limits (30 tool calls a minute and 10 crawls an hour per client, crawls

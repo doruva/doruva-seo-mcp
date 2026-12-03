@@ -6,7 +6,7 @@ Doruva SEO MCP can be used in two ways:
 
 - **Local:** the server runs on your computer as a process started by your MCP client. It has no servers of
   its own and collects nothing. Everything below except "Hosted server" applies.
-- **Hosted:** Doruva runs the same server at `https://mcp.doruva.com/mcp` so it can be added to Claude and
+- **Hosted:** Doruva runs the same server at `https://mcp.doruva.com/seo` so it can be added to Claude and
   other clients as a remote connector. See [Hosted server](#hosted-server).
 
 ## What it does not do
@@ -48,7 +48,7 @@ Cursor). What that provider does with the conversation is governed by its own pr
 
 ## Hosted server
 
-The hosted server at `https://mcp.doruva.com/mcp` is operated by Doruva and reached through Cloudflare.
+The hosted server at `https://mcp.doruva.com/seo` is operated by Doruva and reached through Cloudflare.
 
 - **What it processes:** the tool calls your MCP client sends, which contain the URLs you ask about and tool
   options. It fetches those public pages (and their robots.txt, sitemaps and redirect targets) and returns the

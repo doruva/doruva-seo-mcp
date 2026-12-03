@@ -1,9 +1,10 @@
-# Hosted Doruva SEO MCP at https://mcp.doruva.com/mcp, published through Cloudflare Tunnel.
+# Hosted Doruva SEO MCP at https://mcp.doruva.com/seo, published through Cloudflare Tunnel.
+# mcp.doruva.com serves every Doruva MCP server, one path per product; this file runs the /seo one.
 #
 # Server already running cloudflared (most setups):
 #   1. docker compose up -d
 #   2. Cloudflare Zero Trust > Networks > Tunnels > your tunnel > Public Hostname > Add:
-#        Subdomain: mcp   Domain: doruva.com   Service: HTTP  localhost:8770
+#        Subdomain: mcp   Domain: doruva.com   Path: ^/seo   Service: HTTP  localhost:8770
 #
 # No cloudflared yet: put TUNNEL_TOKEN=... in a .env file next to this file, run
 #   docker compose --profile tunnel up -d
@@ -21,6 +22,7 @@ services:
     ports: ["127.0.0.1:8770:8000"]
     environment:
       DORUVA_SEO_PUBLIC_HOSTS: mcp.doruva.com
+      DORUVA_SEO_HTTP_PATH: /seo
       DORUVA_SEO_TRUST_PROXY: "1"
       DORUVA_SEO_RATE_PER_MINUTE: "30"
       DORUVA_SEO_CRAWLS_PER_HOUR: "10"

@@ -15,6 +15,7 @@ Environment variables (all optional):
 
   DORUVA_SEO_HOST              bind address (default 0.0.0.0)
   DORUVA_SEO_PORT              port (default 8000)
+  DORUVA_SEO_HTTP_PATH         path of the MCP endpoint (default /mcp; Doruva uses /seo)
   DORUVA_SEO_PUBLIC_HOSTS      comma separated host names clients use (default mcp.doruva.com)
   DORUVA_SEO_TRUST_PROXY       1 to take the client address from CF-Connecting-IP / X-Forwarded-For
                                (set this only behind Cloudflare Tunnel or another trusted proxy)
@@ -219,7 +220,8 @@ def configure_hosted(server: Any) -> None:
     allowed += [f"{h}:{port}" for h in ("localhost", "127.0.0.1")]
     server.settings.stateless_http = True
     server.settings.json_response = True
-    server.settings.streamable_http_path = "/mcp"
+    path = "/" + os.environ.get("DORUVA_SEO_HTTP_PATH", "/mcp").strip().strip("/")
+    server.settings.streamable_http_path = path
     server.settings.transport_security = TransportSecuritySettings(
         enable_dns_rebinding_protection=True, allowed_hosts=allowed, allowed_origins=[])
 
@@ -236,6 +238,7 @@ def run_http(server: Any) -> None:
     host = os.environ.get("DORUVA_SEO_HOST", "0.0.0.0")
     port = int(os.environ.get("DORUVA_SEO_PORT", "8000"))
     app = build_app(server)
-    log.warning("Doruva SEO MCP %s (hosted) listening on %s:%s/mcp", __version__, host, port)
+    log.warning("Doruva SEO MCP %s (hosted) listening on %s:%s%s", __version__, host, port,
+                server.settings.streamable_http_path)
     uvicorn.run(app, host=host, port=port, log_level="warning", access_log=False,
                 proxy_headers=False, server_header=False, timeout_keep_alive=15)
