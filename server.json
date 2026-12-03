@@ -3,7 +3,7 @@
   "name": "io.github.doruva/doruva-seo-mcp",
   "title": "Doruva SEO",
   "description": "SEO tools: page audits, crawling, schema, robots.txt, sitemaps, PageSpeed, Search Console.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://github.com/doruva/doruva-seo-mcp",
   "repository": {
     "url": "https://github.com/doruva/doruva-seo-mcp",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "doruva-seo-mcp",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

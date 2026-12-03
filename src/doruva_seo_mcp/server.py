@@ -28,7 +28,12 @@ mcp = FastMCP("Doruva SEO", instructions=INSTRUCTIONS, website_url=config.PROJEC
 # Report our own version in serverInfo instead of the SDK's.
 mcp._mcp_server.version = __version__
 
-READ_ONLY_WEB = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
+
+def _read_only(title: str) -> ToolAnnotations:
+    """Annotations for tools that only read public or account data; title doubles as the listing name."""
+    return ToolAnnotations(title=title, readOnlyHint=True, destructiveHint=False, idempotentHint=True,
+                           openWorldHint=True)
+
 
 Url = Annotated[str, Field(description="Absolute http(s) URL, e.g. https://example.com/page")]
 
@@ -46,7 +51,7 @@ async def _guard(coro: Awaitable[dict[str, Any]], **context: Any) -> dict[str, A
         return {**context, "error": f"{exc.__class__.__name__}: {exc}"}
 
 
-@mcp.tool(title="Audit a page (on-page SEO)", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Audit a page (on-page SEO)", annotations=_read_only("Audit a page (on-page SEO)"))
 async def audit_page(url: Url) -> dict[str, Any]:
     """Fetch one page and return an on-page SEO report.
 
@@ -61,7 +66,7 @@ async def audit_page(url: Url) -> dict[str, Any]:
     return await _guard(audit.audit(url), url=url)
 
 
-@mcp.tool(title="Crawl a site", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Crawl a site", annotations=_read_only("Crawl a site"))
 async def crawl_site(
     start_url: Url,
     max_pages: Annotated[int, Field(description="Pages to fetch (1-500, hard cap 500).", ge=1)] = 50,
@@ -89,7 +94,7 @@ async def crawl_site(
     )
 
 
-@mcp.tool(title="Validate structured data (JSON-LD)", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Validate structured data (JSON-LD)", annotations=_read_only("Validate structured data (JSON-LD)"))
 async def validate_schema(
     url: Annotated[str | None, Field(description="Page URL to fetch and extract JSON-LD from.")] = None,
     json_ld: Annotated[str | None, Field(description="Raw JSON-LD text, or an HTML snippet containing "
@@ -126,7 +131,7 @@ async def validate_schema(
     return await _guard(body(), url=url)
 
 
-@mcp.tool(title="Check robots.txt for a URL", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Check robots.txt for a URL", annotations=_read_only("Check robots.txt for a URL"))
 async def check_robots(
     url: Url,
     user_agent: Annotated[str, Field(description="Crawler user agent or product token, e.g. Googlebot, "
@@ -147,7 +152,7 @@ async def check_robots(
     return await _guard(body(), url=url)
 
 
-@mcp.tool(title="Check XML sitemaps", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Check XML sitemaps", annotations=_read_only("Check XML sitemaps"))
 async def check_sitemap(
     url: Annotated[str, Field(description="A site URL (sitemaps are discovered) or a sitemap URL.")],
     sample_size: Annotated[int, Field(description="How many sitemap URLs to fetch for status checks "
@@ -164,7 +169,7 @@ async def check_sitemap(
     return await _guard(sitemap.check(url, sample_size=sample_size), url=url)
 
 
-@mcp.tool(title="Trace redirects", annotations=READ_ONLY_WEB)
+@mcp.tool(title="Trace redirects", annotations=_read_only("Trace redirects"))
 async def check_redirects(
     url: Url,
     check_variants: Annotated[bool, Field(description="Also test http/https and www/non-www variants.")] = True,
@@ -178,7 +183,7 @@ async def check_redirects(
     return await _guard(redirects.check(url, check_variants=check_variants), url=url)
 
 
-@mcp.tool(name="pagespeed", title="PageSpeed Insights", annotations=READ_ONLY_WEB)
+@mcp.tool(name="pagespeed", title="PageSpeed Insights", annotations=_read_only("PageSpeed Insights"))
 async def pagespeed_tool(
     url: Url,
     strategy: Annotated[Literal["mobile", "desktop"], Field(description="Device strategy.")] = "mobile",
@@ -194,10 +199,9 @@ async def pagespeed_tool(
     return await _guard(pagespeed.run(url, strategy=strategy), url=url)
 
 
-GSC_READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 
 
-@mcp.tool(title="Search Console: list properties", annotations=GSC_READ)
+@mcp.tool(title="Search Console: list properties", annotations=_read_only("Search Console: list properties"))
 async def gsc_list_sites() -> dict[str, Any]:
     """List the Google Search Console properties the configured credentials can access.
 
@@ -210,7 +214,7 @@ async def gsc_list_sites() -> dict[str, Any]:
     return await _guard(client.list_sites())
 
 
-@mcp.tool(title="Search Console: search analytics", annotations=GSC_READ)
+@mcp.tool(title="Search Console: search analytics", annotations=_read_only("Search Console: search analytics"))
 async def gsc_search_analytics(
     site_url: Annotated[str, Field(description="Property, e.g. 'https://www.example.com/' or "
                                    "'sc-domain:example.com'.")],
@@ -240,7 +244,7 @@ async def gsc_search_analytics(
     )
 
 
-@mcp.tool(title="Search Console: inspect URL", annotations=GSC_READ)
+@mcp.tool(title="Search Console: inspect URL", annotations=_read_only("Search Console: inspect URL"))
 async def gsc_inspect_url(
     site_url: Annotated[str, Field(description="Property that contains the URL.")],
     url: Annotated[str, Field(description="Fully qualified URL to inspect.")],
@@ -255,7 +259,7 @@ async def gsc_inspect_url(
     return await _guard(client.inspect_url(site_url, url), site_url=site_url, url=url)
 
 
-@mcp.tool(title="Search Console: sitemaps", annotations=GSC_READ)
+@mcp.tool(title="Search Console: sitemaps", annotations=_read_only("Search Console: sitemaps"))
 async def gsc_sitemaps(
     site_url: Annotated[str, Field(description="Property, e.g. 'https://www.example.com/' or "
                                    "'sc-domain:example.com'.")],
