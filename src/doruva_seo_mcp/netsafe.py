@@ -184,7 +184,7 @@ def validate_url(url: str) -> httpx.URL:
     if ip is not None:
         reason = blocked_reason(ip)
         if reason:
-            raise BlockedURLError(f"blocked address: {reason} (set DORUVA_SEO_ALLOW_PRIVATE=1 for local sites)")
+            raise BlockedURLError(f"blocked address: {reason}{config.PRIVATE_HINT}")
     else:
         check_host_name(host)
     return parsed

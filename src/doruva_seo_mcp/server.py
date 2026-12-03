@@ -300,11 +300,18 @@ def main() -> None:
         print(f"doruva-seo-mcp {__version__}")
         return
     if args and args[0] in ("--help", "-h"):
-        print("doruva-seo-mcp: MCP server with SEO tools (stdio transport).\n"
-              "Run it from an MCP client, e.g. 'uvx doruva-seo-mcp'. See " + config.PROJECT_URL)
+        print("doruva-seo-mcp: MCP server with SEO tools.\n"
+              "  doruva-seo-mcp          stdio transport; run it from an MCP client (uvx doruva-seo-mcp)\n"
+              "  doruva-seo-mcp --http   hosted mode: Streamable HTTP on /mcp (settings in remote.py)\n"
+              "See " + config.PROJECT_URL)
         return
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if args and args[0] == "--http":
+        from .remote import run_http
+
+        run_http(mcp)
+        return
     mcp.run("stdio")
 
 

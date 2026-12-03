@@ -1,8 +1,8 @@
 [project]
 name = "doruva-seo-mcp-bundle"
-version = "1.0.0"
+version = "1.1.0"
 description = "Claude Desktop extension bundle for Doruva SEO MCP"
 requires-python = ">=3.10"
 dependencies = [
-    "doruva-seo-mcp==1.0.0",
+    "doruva-seo-mcp==1.1.0",
 ]

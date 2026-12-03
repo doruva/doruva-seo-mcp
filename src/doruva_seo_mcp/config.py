@@ -42,6 +42,10 @@ SITEMAP_TRAVERSAL_SECONDS = 30
 SITEMAP_SAMPLE_DELAY = 0.25
 
 
+# Appended to "blocked address" errors; hosted mode clears it.
+PRIVATE_HINT = " (set DORUVA_SEO_ALLOW_PRIVATE=1 for local sites)"
+
+
 def env_flag(name: str) -> bool:
     return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
 

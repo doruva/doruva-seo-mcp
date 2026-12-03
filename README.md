@@ -76,6 +76,26 @@ More things to ask:
 - "Validate this JSON-LD for a Product rich result: `{...}`" (`validate_schema`)
 - "Top 20 queries for sc-domain:example.com in the last 28 days with CTR under 2 %." (`gsc_search_analytics`)
 
+## Use it without installing (hosted)
+
+Doruva runs the server at **`https://mcp.doruva.com/mcp`** (Streamable HTTP, no sign-in). It offers the seven
+public tools (`audit_page`, `crawl_site`, `validate_schema`, `check_robots`, `check_sitemap`,
+`check_redirects`, `pagespeed`); the Search Console tools need your own Google credentials and are available
+in the local server only.
+
+- **Claude (web, desktop, mobile):** Settings > Connectors > Add custom connector, name `Doruva SEO`, URL
+  `https://mcp.doruva.com/mcp`.
+- **Claude Code:** `claude mcp add --transport http doruva-seo https://mcp.doruva.com/mcp`
+- **Other clients:** any client that supports remote MCP servers over Streamable HTTP.
+
+The hosted server applies fair-use limits (30 tool calls a minute and 10 crawls an hour per client, crawls
+of up to 100 pages) and only checks public websites. For larger crawls, local development sites or Search
+Console, install the server locally as below. Privacy: see [Hosted server](PRIVACY.md#hosted-server).
+
+To run your own hosted instance, use the container image `ghcr.io/doruva/doruva-seo-mcp` with
+`--http`; [`deploy/docker-compose.yml`](deploy/docker-compose.yml) is the setup Doruva uses behind
+Cloudflare Tunnel.
+
 ## Install
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). `uvx` downloads and runs the server

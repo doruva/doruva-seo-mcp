@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-03
+
+### Added
+
+- Hosted mode: `doruva-seo-mcp --http` serves the public tools over Streamable HTTP on `/mcp`, with per-client
+  rate limits, a separate crawl budget, concurrency limits, request size limits, DNS rebinding protection,
+  lower crawl caps and private addresses always blocked. Search Console tools are not exposed in this mode.
+- Doruva's hosted instance at `https://mcp.doruva.com/mcp`, listed in `server.json` as a remote.
+- Container image `ghcr.io/doruva/doruva-seo-mcp` (amd64 and arm64) and `deploy/docker-compose.yml` for
+  running behind Cloudflare Tunnel.
+- Privacy policy section for the hosted server.
+
 ## [1.0.0] - 2026-12-03
 
 First public release.

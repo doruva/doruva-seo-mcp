@@ -1,5 +1,8 @@
 .git
+.github
 .venv
 dist
 tests
-__pycache__
+mcpb
+docs
+**/__pycache__

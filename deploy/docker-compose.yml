@@ -1,0 +1,56 @@
+# Hosted Doruva SEO MCP at https://mcp.doruva.com/mcp, published through Cloudflare Tunnel.
+#
+# Server already running cloudflared (most setups):
+#   1. docker compose up -d
+#   2. Cloudflare Zero Trust > Networks > Tunnels > your tunnel > Public Hostname > Add:
+#        Subdomain: mcp   Domain: doruva.com   Service: HTTP  localhost:8770
+#
+# No cloudflared yet: put TUNNEL_TOKEN=... in a .env file next to this file, run
+#   docker compose --profile tunnel up -d
+# and point the public hostname at  HTTP  doruva-seo-mcp:8000  instead.
+#
+# Optional in .env: PAGESPEED_API_KEY=... (Google API key, raises the PageSpeed quota)
+#
+# The port is bound to 127.0.0.1 only, so the server is reachable from the internet only through the tunnel.
+
+services:
+  doruva-seo-mcp:
+    image: ghcr.io/doruva/doruva-seo-mcp:1.1
+    command: ["--http"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8770:8000"]
+    environment:
+      DORUVA_SEO_PUBLIC_HOSTS: mcp.doruva.com
+      DORUVA_SEO_TRUST_PROXY: "1"
+      DORUVA_SEO_RATE_PER_MINUTE: "30"
+      DORUVA_SEO_CRAWLS_PER_HOUR: "10"
+      DORUVA_SEO_MAX_CONCURRENT: "8"
+      DORUVA_SEO_MAX_CRAWLS: "2"
+      PAGESPEED_API_KEY: ${PAGESPEED_API_KEY:-}
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  cloudflared:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2026.12.0
+    command: ["tunnel", "--no-autoupdate", "run"]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      doruva-seo-mcp:
+        condition: service_healthy

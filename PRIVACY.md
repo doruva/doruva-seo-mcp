@@ -1,7 +1,13 @@
 # Privacy
 
-Doruva SEO MCP runs locally on your computer as a process started by your MCP client. It has no servers of
-its own and collects nothing.
+Last updated: 3 December 2026
+
+Doruva SEO MCP can be used in two ways:
+
+- **Local:** the server runs on your computer as a process started by your MCP client. It has no servers of
+  its own and collects nothing. Everything below except "Hosted server" applies.
+- **Hosted:** Doruva runs the same server at `https://mcp.doruva.com/mcp` so it can be added to Claude and
+  other clients as a remote connector. See [Hosted server](#hosted-server).
 
 ## What it does not do
 
@@ -40,6 +46,33 @@ included in tool output. The Search Console tools request the read-only scope
 Tool results are passed to the AI assistant you use (for example Claude, ChatGPT/Codex or a model in
 Cursor). What that provider does with the conversation is governed by its own privacy policy.
 
+## Hosted server
+
+The hosted server at `https://mcp.doruva.com/mcp` is operated by Doruva and reached through Cloudflare.
+
+- **What it processes:** the tool calls your MCP client sends, which contain the URLs you ask about and tool
+  options. It fetches those public pages (and their robots.txt, sitemaps and redirect targets) and returns the
+  results to your client. Only the public, read-only tools are available; the Search Console tools are not
+  offered on the hosted server, and private or local network addresses are always refused.
+- **What it stores:** nothing. Requests, URLs and results are not written to disk or logged. To enforce
+  fair-use rate limits the server keeps, in memory only, the times of recent calls per client IP address for
+  at most one hour; this data is lost when the server restarts and is never shared. Error logs, if any,
+  contain technical messages only and are rotated within days.
+- **Who else receives data:** Cloudflare, Inc. carries the traffic between your client and the server
+  ([Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)). Websites you audit see requests
+  from Doruva's server with the user agent above. The `pagespeed` tool sends the URL being tested to Google
+  using Doruva's API key ([Google Privacy Policy](https://policies.google.com/privacy)).
+- **No accounts, no tracking, no selling or sharing** of data, and no use of your data for advertising or
+  model training.
+- **Retention:** none beyond the in-memory rate-limit window described above.
+- **Children:** the service is intended for website owners and professionals, not for children under 16.
+
+## Changes
+
+Material changes to this policy are recorded in this file's history on GitHub and in the
+[changelog](CHANGELOG.md).
+
 ## Contact
 
-Questions: open an issue at https://github.com/doruva/doruva-seo-mcp/issues or visit https://doruva.com.
+Doruva, Istanbul, Türkiye. Email: bilgi@doruva.com. Issues: https://github.com/doruva/doruva-seo-mcp/issues.
+Website: https://doruva.com.

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "doruva-seo-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "SEO analysis tools for AI assistants: an MCP server for page audits, crawling, schema, robots.txt, sitemaps, PageSpeed and Search Console."
 readme = "README.md"
 license = "GPL-2.0-or-later"

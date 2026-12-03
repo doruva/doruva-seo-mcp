@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "doruva-seo-mcp",
   "display_name": "Doruva SEO",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SEO tools for Claude: page audits, site crawls, schema, robots.txt, sitemaps, redirects, PageSpeed and Search Console.",
   "long_description": "Doruva SEO gives Claude a technical SEO toolkit. Ask things like \"audit https://example.com/pricing and tell me what to fix first\" or \"crawl my site and list broken internal links with the pages that link to them\".\n\n- **Page audit:** title and meta description with estimated pixel widths, canonical, meta robots and X-Robots-Tag, heading outline, Open Graph and X cards, images, JSON-LD schema, and a prioritised fix list.\n- **Site crawl:** a polite, robots.txt-aware crawler (capped at 500 pages) that finds broken internal links, redirect chains, duplicate titles and descriptions, missing H1s, noindex pages and pages missing from the sitemap.\n- **Checks:** schema validation, robots.txt rules, XML sitemaps, redirect chains.\n- **PageSpeed:** Core Web Vitals from Google PageSpeed Insights. An optional API key raises the quota.\n- **Search Console (optional):** query performance, URL inspection and sitemaps with a Google service account key.\n\nRequests to private, loopback and cloud metadata addresses are blocked by default. Nothing is sent to Doruva. Open source under GPL-2.0-or-later.",
   "author": {
