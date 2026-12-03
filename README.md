@@ -85,7 +85,13 @@ in an isolated environment; there is nothing else to install.
 uvx doruva-seo-mcp --version
 ```
 
-### Claude Desktop
+### Claude Desktop (one-click extension)
+
+Download `doruva-seo-mcp-1.0.0.mcpb` from the [latest release](https://github.com/doruva/doruva-seo-mcp/releases/latest) and open it, or drag it onto Claude Desktop's **Settings > Extensions** page, then click **Install**. Claude Desktop sets up Python and the dependencies itself. The optional PageSpeed API key, Search Console key file and local-address switch appear in the extension's settings.
+
+The bundle is built from the [`mcpb/`](mcpb/) folder: a manifest plus a small entry point that runs the `doruva-seo-mcp` package from PyPI.
+
+### Claude Desktop (manual configuration)
 
 Edit `claude_desktop_config.json` (Settings > Developer > Edit Config):
 

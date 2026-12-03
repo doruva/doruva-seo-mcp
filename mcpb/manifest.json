@@ -1,0 +1,136 @@
+{
+  "manifest_version": "0.4",
+  "name": "doruva-seo-mcp",
+  "display_name": "Doruva SEO",
+  "version": "1.0.0",
+  "description": "SEO tools for Claude: page audits, site crawls, schema, robots.txt, sitemaps, redirects, PageSpeed and Search Console.",
+  "long_description": "Doruva SEO gives Claude a technical SEO toolkit. Ask things like \"audit https://example.com/pricing and tell me what to fix first\" or \"crawl my site and list broken internal links with the pages that link to them\".\n\n- **Page audit:** title and meta description with estimated pixel widths, canonical, meta robots and X-Robots-Tag, heading outline, Open Graph and X cards, images, JSON-LD schema, and a prioritised fix list.\n- **Site crawl:** a polite, robots.txt-aware crawler (capped at 500 pages) that finds broken internal links, redirect chains, duplicate titles and descriptions, missing H1s, noindex pages and pages missing from the sitemap.\n- **Checks:** schema validation, robots.txt rules, XML sitemaps, redirect chains.\n- **PageSpeed:** Core Web Vitals from Google PageSpeed Insights. An optional API key raises the quota.\n- **Search Console (optional):** query performance, URL inspection and sitemaps with a Google service account key.\n\nRequests to private, loopback and cloud metadata addresses are blocked by default. Nothing is sent to Doruva. Open source under GPL-2.0-or-later.",
+  "author": {
+    "name": "Doruva",
+    "email": "bilgi@doruva.com",
+    "url": "https://doruva.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doruva/doruva-seo-mcp"
+  },
+  "homepage": "https://github.com/doruva/doruva-seo-mcp",
+  "documentation": "https://github.com/doruva/doruva-seo-mcp#readme",
+  "support": "https://github.com/doruva/doruva-seo-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "src/server.py"
+      ],
+      "env": {
+        "PAGESPEED_API_KEY": "${user_config.pagespeed_api_key}",
+        "DORUVA_GSC_CREDENTIALS": "${user_config.gsc_credentials}",
+        "DORUVA_SEO_ALLOW_PRIVATE": "${user_config.allow_private}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_page",
+      "description": "Fetch one page and return an on-page SEO report: title and description with pixel widths, canonical, robots, headings, social tags, images, schema and a prioritised fix list."
+    },
+    {
+      "name": "crawl_site",
+      "description": "Politely crawl a website (robots.txt aware, capped) and report broken internal links, redirect chains, duplicate titles and descriptions, missing H1s, noindex pages and pages missing from the sitemap."
+    },
+    {
+      "name": "validate_schema",
+      "description": "Extract and check JSON-LD structured data, including @graph."
+    },
+    {
+      "name": "check_robots",
+      "description": "Fetch the site's robots.txt and decide whether a crawler may fetch a URL."
+    },
+    {
+      "name": "check_sitemap",
+      "description": "Find, parse and sanity-check XML sitemaps."
+    },
+    {
+      "name": "check_redirects",
+      "description": "Follow a URL's redirect chain hop by hop and check host and scheme consistency."
+    },
+    {
+      "name": "pagespeed",
+      "description": "Run Google PageSpeed Insights (Lighthouse) and return Core Web Vitals."
+    },
+    {
+      "name": "gsc_list_sites",
+      "description": "List the Google Search Console properties the configured credentials can access."
+    },
+    {
+      "name": "gsc_search_analytics",
+      "description": "Query Search Console performance data: clicks, impressions, CTR and average position."
+    },
+    {
+      "name": "gsc_inspect_url",
+      "description": "Run the Search Console URL Inspection API: index status, coverage, robots and fetch state."
+    },
+    {
+      "name": "gsc_sitemaps",
+      "description": "List sitemaps submitted in Search Console with errors, warnings and URL counts."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": true,
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "pagespeed",
+    "core-web-vitals",
+    "search-console",
+    "schema",
+    "sitemap",
+    "robots-txt",
+    "crawler",
+    "wordpress"
+  ],
+  "license": "GPL-2.0-or-later",
+  "privacy_policies": [
+    "https://github.com/doruva/doruva-seo-mcp/blob/main/PRIVACY.md",
+    "https://policies.google.com/privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "pagespeed_api_key": {
+      "type": "string",
+      "title": "PageSpeed Insights API key",
+      "description": "Optional. A Google API key raises the PageSpeed Insights quota. Without it the shared public quota is used.",
+      "sensitive": true,
+      "required": false
+    },
+    "gsc_credentials": {
+      "type": "file",
+      "title": "Search Console service account key",
+      "description": "Optional. A Google service account JSON key with access to your Search Console properties. Needed only for the gsc_* tools.",
+      "required": false
+    },
+    "allow_private": {
+      "type": "boolean",
+      "title": "Allow local and private addresses",
+      "description": "Let the tools fetch localhost and private network addresses, for auditing local development sites. Off by default.",
+      "default": false,
+      "required": false
+    }
+  }
+}
