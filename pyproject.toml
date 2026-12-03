@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doruva-seo-mcp"
+version = "1.0.0"
+description = "SEO analysis tools for AI assistants: an MCP server for page audits, crawling, schema, robots.txt, sitemaps, PageSpeed and Search Console."
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Doruva" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "seo", "technical-seo", "schema", "robots.txt", "sitemap", "pagespeed", "search-console", "claude"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp>=1.12,<2",
+    "httpx>=0.27,<1",
+    "selectolax>=0.3.27",
+    "pyjwt[crypto]>=2.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/doruva/doruva-seo-mcp"
+Repository = "https://github.com/doruva/doruva-seo-mcp"
+Issues = "https://github.com/doruva/doruva-seo-mcp/issues"
+Changelog = "https://github.com/doruva/doruva-seo-mcp/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/doruva/doruva-seo-mcp#readme"
+
+[project.scripts]
+doruva-seo-mcp = "doruva_seo_mcp.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "pillow>=10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doruva_seo_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/doruva_seo_mcp",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "CHANGELOG.md",
+    "server.json",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: tests that need internet access (skipped when offline)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B905"]

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Credentials: never commit Google keys
+*service-account*.json
+*credentials*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

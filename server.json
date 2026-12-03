@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.doruva/doruva-seo-mcp",
+  "title": "Doruva SEO",
+  "description": "SEO tools: page audits, crawling, schema, robots.txt, sitemaps, PageSpeed, Search Console.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/doruva/doruva-seo-mcp",
+  "repository": {
+    "url": "https://github.com/doruva/doruva-seo-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "doruva-seo-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PAGESPEED_API_KEY",
+          "description": "Optional Google API key for PageSpeed Insights (higher quota).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "DORUVA_GSC_CREDENTIALS",
+          "description": "Optional path to a Google service account JSON key for the Search Console tools.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "DORUVA_SEO_ALLOW_PRIVATE",
+          "description": "Set to 1 to allow private/loopback addresses (local development sites).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
