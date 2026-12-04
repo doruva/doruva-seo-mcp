@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-04
+
+### Fixed
+
+- `uv.lock` was left at 1.1.0, so CI and the 1.1.1 PyPI release failed. A test now checks that every
+  version reference (package, lockfile, `server.json`, MCPB bundle) matches.
+
 ## [1.1.1] - 2026-12-03
 
 ### Changed
