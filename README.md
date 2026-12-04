@@ -8,6 +8,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/doruva-seo-mcp.svg)](https://pypi.org/project/doruva-seo-mcp/)
 [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.doruva%2Fdoruva--seo--mcp-0e7a57.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.doruva/doruva-seo-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/doruva/doruva-seo-mcp)
 [![Tests](https://github.com/doruva/doruva-seo-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/doruva/doruva-seo-mcp/actions/workflows/test.yml)
 
 <!-- mcp-name: io.github.doruva/doruva-seo-mcp -->
