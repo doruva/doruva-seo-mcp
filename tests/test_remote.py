@@ -51,7 +51,7 @@ async def test_only_public_read_only_tools(app):
         tools = r.json()["result"]["tools"]
         names = {t["name"] for t in tools}
         assert names == {"audit_page", "crawl_site", "validate_schema", "check_robots", "check_sitemap",
-                         "check_redirects", "pagespeed"}
+                         "check_redirects", "check_ai_visibility", "pagespeed"}
         assert all(t["title"] and t["annotations"]["readOnlyHint"] for t in tools)
         assert all(t["annotations"]["title"] == t["title"] for t in tools)
 

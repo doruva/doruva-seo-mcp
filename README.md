@@ -42,6 +42,7 @@ and the Doruva SEO Inspector browser extension.
 | `check_robots(url, user_agent="Googlebot")` | RFC 9309 / Google matching: most specific group, longest match, Allow wins ties, `*` and `$` wildcards; 4xx = allow-all, 5xx/429 = disallow-all. Returns the matched rule and listed sitemaps. |
 | `check_sitemap(url, sample_size=20)` | Discovers sitemaps (robots.txt, `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), parses indexes, urlsets and gzip, counts URLs, lastmod stats, and samples URLs for non-200, noindex and canonicalised entries. Flags other-host and robots-blocked URLs. |
 | `check_redirects(url, check_variants=True)` | Full redirect chain with status codes and timings, loop detection, and http/https + www/non-www consistency. |
+| `check_ai_visibility(url)` | AI search readiness: robots.txt access for AI answer crawlers (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot…) and training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot…), `/llms.txt` presence and format, Organization/Person `sameAs` profiles and `nosnippet` / `max-snippet:0`. 0-100 score with fixes. |
 | `pagespeed(url, strategy="mobile")` | Google PageSpeed Insights v5: performance score, Core Web Vitals field data (LCP, INP, CLS), lab metrics and top opportunities. |
 | `gsc_list_sites()` | Search Console properties available to your credentials. |
 | `gsc_search_analytics(site_url, start_date, end_date, dimensions=["query"], row_limit=100, filters=None)` | Clicks, impressions, CTR and position by query, page, country, device, date. |
@@ -74,6 +75,7 @@ More things to ask:
 - "Is `/wp-admin/` blocked for GPTBot on example.com?" (`check_robots`)
 - "Check example.com's sitemap and tell me which URLs return redirects or are noindex." (`check_sitemap`)
 - "Do http://, https://, www and non-www all end up on one URL?" (`check_redirects`)
+- "Can ChatGPT, Claude and Perplexity read and cite example.com? Does it have an llms.txt?" (`check_ai_visibility`)
 - "Validate this JSON-LD for a Product rich result: `{...}`" (`validate_schema`)
 - "Top 20 queries for sc-domain:example.com in the last 28 days with CTR under 2 %." (`gsc_search_analytics`)
 
@@ -81,7 +83,7 @@ More things to ask:
 
 Doruva runs the server at **`https://mcp.doruva.com/seo`** (Streamable HTTP, no sign-in). It offers the seven
 public tools (`audit_page`, `crawl_site`, `validate_schema`, `check_robots`, `check_sitemap`,
-`check_redirects`, `pagespeed`); the Search Console tools need your own Google credentials and are available
+`check_redirects`, `check_ai_visibility`, `pagespeed`); the Search Console tools need your own Google credentials and are available
 in the local server only.
 
 - **Claude (web, desktop, mobile):** Settings > Connectors > Add custom connector, name `Doruva SEO`, URL

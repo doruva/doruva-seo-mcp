@@ -18,6 +18,7 @@ from fixture_site import FixtureServer
 
 EXPECTED_TOOLS = {
     "audit_page", "crawl_site", "validate_schema", "check_robots", "check_sitemap", "check_redirects",
+    "check_ai_visibility",
     "pagespeed", "gsc_list_sites", "gsc_search_analytics", "gsc_inspect_url", "gsc_sitemaps",
 }
 

@@ -22,7 +22,7 @@ The server makes network requests only when a tool is called, and only to:
 
 | Destination | When |
 | --- | --- |
-| The URLs and sites you (or your AI assistant) ask about, including their `robots.txt` and sitemaps, and the hosts they redirect to | `audit_page`, `crawl_site`, `validate_schema` (with `url`), `check_robots`, `check_sitemap`, `check_redirects` |
+| The URLs and sites you (or your AI assistant) ask about, including their `robots.txt` and sitemaps, and the hosts they redirect to | `audit_page`, `crawl_site`, `validate_schema` (with `url`), `check_robots`, `check_sitemap`, `check_redirects`, `check_ai_visibility` (also fetches `/llms.txt`) |
 | `www.googleapis.com` (PageSpeed Insights API) | `pagespeed`. Google receives the URL being tested and, if set, your `PAGESPEED_API_KEY`. |
 | `oauth2.googleapis.com`, `www.googleapis.com`, `searchconsole.googleapis.com` | `gsc_*` tools, only when you have configured Search Console credentials. Google receives your property URLs and the queries you run. |
 

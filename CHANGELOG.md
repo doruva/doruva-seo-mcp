@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- `check_ai_visibility` tool: robots.txt access for AI search/answer crawlers (OAI-SearchBot, ChatGPT-User,
+  Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, MistralAI-User) and AI training crawlers
+  (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider,
+  cohere-training-data-crawler, Amazonbot) next to Googlebot and Bingbot; `/llms.txt` presence and format
+  (title, summary, sections, links); the Organization/Person entity and its `sameAs` profiles; and
+  `noindex` / `nosnippet` / `max-snippet:0` directives that keep text out of AI answers. Returns a 0-100
+  score with prioritised fixes. Also available on the hosted server.
+
 ## [1.1.2] - 2026-12-04
 
 ### Fixed

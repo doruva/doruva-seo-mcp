@@ -11,7 +11,20 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, audit, config, content, crawler, gsc, pagespeed, redirects, robots, schema, sitemap
+from . import (
+    __version__,
+    ai_visibility,
+    audit,
+    config,
+    content,
+    crawler,
+    gsc,
+    pagespeed,
+    redirects,
+    robots,
+    schema,
+    sitemap,
+)
 from .fetcher import fetch
 from .netsafe import BlockedURLError, validate_url
 
@@ -20,7 +33,8 @@ log = logging.getLogger("doruva_seo_mcp")
 INSTRUCTIONS = (
     "SEO analysis tools by Doruva. Pages are fetched live with an honest user agent and analysed as static "
     "HTML (JavaScript is not executed). Start with audit_page for a single URL, crawl_site for site-wide "
-    "issues, and check_robots / check_sitemap / check_redirects for crawling problems. pagespeed calls "
+    "issues, and check_robots / check_sitemap / check_redirects for crawling problems. check_ai_visibility "
+    "covers AI search (AI crawler access, llms.txt, entity profiles). pagespeed calls "
     "Google PageSpeed Insights. gsc_* tools need Search Console credentials and say so when missing."
 )
 
@@ -148,6 +162,24 @@ async def check_robots(
     async def body() -> dict[str, Any]:
         validate_url(url)
         return await robots.check(url, user_agent or "*")
+
+    return await _guard(body(), url=url)
+
+
+@mcp.tool(title="Check AI visibility", annotations=_read_only("Check AI visibility"))
+async def check_ai_visibility(url: Url) -> dict[str, Any]:
+    """Check whether AI assistants and answer engines can read, understand and cite a site.
+
+    Reports robots.txt access for AI search/answer crawlers (OAI-SearchBot, ChatGPT-User,
+    Claude-SearchBot, Claude-User, PerplexityBot...) and AI training crawlers (GPTBot, ClaudeBot,
+    Google-Extended, CCBot...) next to Googlebot/Bingbot; whether /llms.txt exists and is valid
+    Markdown (title, summary, sections, link count); the Organization/Person entity and its sameAs
+    profiles in the page's JSON-LD; and nosnippet / max-snippet:0 / noindex directives that keep
+    text out of AI answers. Returns a 0-100 score with prioritised fixes.
+    """
+    async def body() -> dict[str, Any]:
+        validate_url(url)
+        return await ai_visibility.check(url)
 
     return await _guard(body(), url=url)
 

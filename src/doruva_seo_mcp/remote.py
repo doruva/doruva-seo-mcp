@@ -48,7 +48,8 @@ REMOTE_INSTRUCTIONS = (
     "SEO analysis tools by Doruva (hosted). Pages are fetched live from Doruva's server with an honest "
     "user agent and analysed as static HTML (JavaScript is not executed). Start with audit_page for a single "
     "URL, crawl_site for site-wide issues, and check_robots / check_sitemap / check_redirects for crawling "
-    "problems. pagespeed calls Google PageSpeed Insights. Only public websites can be checked."
+    "problems. check_ai_visibility covers AI search (AI crawler access, llms.txt, entity profiles). "
+    "pagespeed calls Google PageSpeed Insights. Only public websites can be checked."
 )
 
 
